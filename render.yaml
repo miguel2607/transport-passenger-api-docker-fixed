@@ -1,0 +1,42 @@
+# Render Blueprint - Transport Passenger API
+# Tras el primer deploy, rellena en el Dashboard las variables de Postgres y MySQL
+# (desde la base "transport-postgres" copia Host, Port, Database, User, Password)
+
+databases:
+  - name: transport-postgres
+    databaseName: transportdb
+    user: transport
+    plan: free
+
+services:
+  - type: web
+    runtime: docker
+    name: transport-passenger-api
+    rootDir: projfix
+    region: oregon
+    plan: free
+    envVars:
+      - key: APP_JWT_SECRET
+        generateValue: true
+      - key: APP_JWT_EXPIRATION_MINUTES
+        value: "60"
+      - key: POSTGRES_HOST
+        sync: false
+      - key: POSTGRES_PORT
+        sync: false
+      - key: POSTGRES_DB
+        sync: false
+      - key: POSTGRES_USER
+        sync: false
+      - key: POSTGRES_PASSWORD
+        sync: false
+      - key: MYSQL_HOST
+        sync: false
+      - key: MYSQL_PORT
+        sync: false
+      - key: MYSQL_DB
+        sync: false
+      - key: MYSQL_USER
+        sync: false
+      - key: MYSQL_PASSWORD
+        sync: false
